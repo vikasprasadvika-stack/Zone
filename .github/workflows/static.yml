@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emergent | Fullstack App - Admin Console</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+    }
+  </style>
+</head>
+<body class="text-slate-800">
+
+  <!-- Header / Navigation -->
+  <header class="bg-white border-b border-slate-200 px-6 py-4 flex items-center justify-between">
+    <div class="flex items-center space-x-3">
+      <div class="bg-blue-600 text-white p-2 rounded-lg flex items-center justify-center w-8 h-8">
+        <i class="fa-solid font-bold text-xs">FP</i>
+      </div>
+      <div>
+        <h1 class="font-bold text-slate-900 tracking-wide text-sm">FIELDPULSE</h1>
+        <p class="text-xs text-slate-400 font-medium tracking-wider">ADMIN CONSOLE &middot; ADMINISTRATOR</p>
+      </div>
+    </div>
+    <button class="flex items-center space-x-2 text-slate-700 hover:text-slate-900 border border-slate-300 rounded-lg px-3 py-1.5 text-sm font-medium transition">
+      <i class="fa-solid fa-right-from-bracket text-slate-500"></i>
+      <span>Logout</span>
+    </button>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-7xl mx-auto px-6 py-8">
+
+    <!-- Overview Metric Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+      
+      <!-- Total Agents -->
+      <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between">
+        <div>
+          <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Total Agents</p>
+          <p class="text-3xl font-bold text-slate-900">2</p>
+        </div>
+        <div class="text-blue-500 bg-blue-50 p-3 rounded-lg">
+          <i class="fa-solid fa-users text-lg"></i>
+        </div>
+      </div>
+
+      <!-- Active Today -->
+      <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between">
+        <div>
+          <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Active Today</p>
+          <p class="text-3xl font-bold text-slate-900">1</p>
+        </div>
+        <div class="text-blue-500 bg-blue-50 p-3 rounded-lg">
+          <i class="fa-solid fa-chart-line text-lg"></i>
+        </div>
+      </div>
+
+      <!-- Currently On Duty -->
+      <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between">
+        <div>
+          <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Currently On Duty</p>
+          <p class="text-3xl font-bold text-slate-900">0</p>
+        </div>
+        <div class="text-blue-500 bg-blue-50 p-3 rounded-lg">
+          <i class="fa-regular fa-clock text-lg"></i>
+        </div>
+      </div>
+
+      <!-- Hours Logged Today -->
+      <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between">
+        <div>
+          <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Hours Logged Today</p>
+          <p class="text-3xl font-bold text-slate-900">0</p>
+        </div>
+        <div class="text-blue-500 bg-blue-50 p-3 rounded-lg">
+          <i class="fa-regular fa-clipboard text-lg"></i>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="flex space-x-2 mb-6">
+      <button class="px-4 py-2 bg-white text-slate-800 font-medium text-sm rounded-lg border border-slate-200 shadow-sm hover:bg-slate-50">
+        All Attendance
+      </button>
+      <button class="px-4 py-2 text-slate-600 font-medium text-sm rounded-lg hover:bg-slate-100">
+        Agents
+      </button>
+    </div>
+
+    <!-- Filters Section -->
+    <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm mb-6">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-4">
+          
+          <!-- Agent Filter -->
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Agent</label>
+            <select class="border border-slate-300 text-slate-700 text-sm rounded-lg p-2.5 w-48 focus:ring-blue-500 focus:border-blue-500 bg-white">
+              <option>All agents</option>
+              <option>Demo Agent</option>
+              <option>Sandhya Pathak</option>
+            </select>
+          </div>
+
+          <!-- Start Date Filter -->
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Start Date</label>
+            <div class="relative">
+              <input type="text" placeholder="dd-mm-yyyy" class="border border-slate-300 text-slate-700 text-sm rounded-lg p-2.5 pr-10 focus:ring-blue-500 focus:border-blue-500 w-40">
+              <i class="fa-regular fa-calendar absolute right-3 top-3 text-slate-400"></i>
+            </div>
+          </div>
+
+          <!-- End Date Filter -->
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">End Date</label>
+            <div class="relative">
+              <input type="text" placeholder="dd-mm-yyyy" class="border border-slate-300 text-slate-700 text-sm rounded-lg p-2.5 pr-10 focus:ring-blue-500 focus:border-blue-500 w-40">
+              <i class="fa-regular fa-calendar absolute right-3 top-3 text-slate-400"></i>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Filter Actions -->
+        <div class="flex items-center space-x-3">
+          <button class="px-4 py-2.5 border border-slate-300 text-slate-700 text-sm font-medium rounded-lg hover:bg-slate-50 transition">
+            Clear
+          </button>
+          <button class="px-4 py-2.5 bg-blue-600 text-white text-sm font-medium rounded-lg hover:bg-blue-700 flex items-center space-x-2 shadow-sm transition">
+            <i class="fa-solid fa-download text-xs"></i>
+            <span>Export CSV</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Attendance Table -->
+    <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-sm text-slate-600">
+          <thead class="bg-slate-50 text-xs font-semibold text-slate-500 uppercase tracking-wider border-b border-slate-200">
+            <tr>
+              <th scope="col" class="px-6 py-3">Agent</th>
+              <th scope="col" class="px-6 py-3">Emp ID</th>
+              <th scope="col" class="px-6 py-3">Clock In</th>
+              <th scope="col" class="px-6 py-3">Clock Out</th>
+              <th scope="col" class="px-6 py-3">Hours</th>
+              <th scope="col" class="px-6 py-3">Location (In)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200">
+            
+            <!-- Row 1 -->
+            <tr class="hover:bg-slate-50 transition">
+              <td class="px-6 py-4 font-semibold text-slate-900">Demo Agent</td>
+              <td class="px-6 py-4 font-mono text-xs text-slate-500">EMP-001</td>
+              <td class="px-6 py-4 whitespace-nowrap">8/19/2026, 9:59:09 AM</td>
+              <td class="px-6 py-4 whitespace-nowrap">8/19/2026, 9:59:25 AM</td>
+              <td class="px-6 py-4 font-bold text-slate-900">0h 0m</td>
+              <td class="px-6 py-4 max-w-xs truncate text-slate-500">NH53, Pendri, Rajnandgaon Tahsil, Rajnandgaon, Ch...</td>
+            </tr>
+
+            <!-- Row 2 -->
+            <tr class="hover:bg-slate-50 transition">
+              <td class="px-6 py-4 font-semibold text-slate-900">Demo Agent</td>
+              <td class="px-6 py-4 font-mono text-xs text-slate-500">EMP-001</td>
+              <td class="px-6 py-4 whitespace-nowrap">8/19/2026, 2:22:02 AM</td>
+              <td class="px-6 py-4 whitespace-nowrap">8/19/2026, 2:22:20 AM</td>
+              <td class="px-6 py-4 font-bold text-slate-900">0h 0m</td>
+              <td class="px-6 py-4 max-w-xs truncate text-slate-500">Rajnandgaon Tahsil, Rajnandgaon, Chhattisgarh, India</td>
+            </tr>
+
+            <!-- Row 3 -->
+            <tr class="hover:bg-slate-50 transition">
+              <td class="px-6 py-4 font-semibold text-slate-900">Sandhya Pathak</td>
+              <td class="px-6 py-4 font-mono text-xs text-slate-500">DMRC008</td>
+              <td class="px-6 py-4 whitespace-nowrap">8/19/2026, 1:19:08 AM</td>
+              <td class="px-6 py-4 whitespace-nowrap">8/19/2026, 1:22:04 AM</td>
+              <td class="px-6 py-4 font-bold text-slate-900">0h 3m</td>
+              <td class="px-6 py-4 max-w-xs truncate text-slate-500">Rajnandgaon Tahsil, Rajnandgaon, Chhattisgarh, India</td>
+            </tr>
+
+            <!-- Row 4 -->
+            <tr class="hover:bg-slate-50 transition">
+              <td class="px-6 py-4 font-semibold text-slate-900">Demo Agent</td>
+              <td class="px-6 py-4 font-mono text-xs text-slate-500">EMP-001</td>
+              <td class="px-6 py-4 whitespace-nowrap">8/19/2026, 1:12:58 AM</td>
+              <td class="px-6 py-4 whitespace-nowrap">8/19/2026, 1:13:26 AM</td>
+              <td class="px-6 py-4 font-bold text-slate-900">0h 0m</td>
+              <td class="px-6 py-4 max-w-xs truncate text-slate-500">Rajnandgaon Tahsil, Rajnandgaon, Chhattisgarh, India</td>
+            </tr>
+
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+
+</body>
+</html>
